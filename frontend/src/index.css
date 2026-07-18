@@ -1,0 +1,65 @@
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-abyss text-ink font-body antialiased;
+}
+
+.panel {
+  @apply rounded-lg border border-line bg-hull;
+}
+
+.panel-title {
+  @apply font-display text-[11px] font-medium uppercase tracking-[0.18em] text-dim;
+}
+
+.mono-cell {
+  @apply font-mono text-[11px];
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.sonar");
+  outline-offset: 2px;
+}
+
+/* Sonar: heartbeat pulse ring around a peer blip */
+@keyframes sonar-pulse {
+  0%   { r: 6; opacity: 0.9; }
+  100% { r: 26; opacity: 0; }
+}
+.pulse-ring {
+  animation: sonar-pulse 1.4s ease-out;
+  transform-box: fill-box;
+}
+
+/* Sonar: rotating sweep */
+@keyframes sweep-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.sonar-sweep {
+  animation: sweep-rotate 9s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sonar-sweep, .pulse-ring {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: theme("colors.line"); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
